@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Göksu & Ahmet — 20 Haziran 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sage:     #7a8c6e;
+      --moss:     #4e5e42;
+      --forest:   #2e3d28;
+      --cream:    #f7f2ea;
+      --ivory:    #fdfaf4;
+      --gold:     #b89a5a;
+      --gold-lt:  #d4b87a;
+      --earth:    #8b7355;
+      --blush:    #e8ddd0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--ivory);
+      color: var(--forest);
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, #e8ede2 0%, #f7f2ea 45%, #ede8df 100%);
+      padding: 4rem 2rem;
+    }
+
+    /* SVG botanical frame corners */
+    .corner { position: absolute; opacity: 0.45; }
+    .corner-tl { top: 0;    left: 0;   transform: rotate(0deg); }
+    .corner-tr { top: 0;    right: 0;  transform: rotate(90deg); }
+    .corner-bl { bottom: 0; left: 0;   transform: rotate(270deg); }
+    .corner-br { bottom: 0; right: 0;  transform: rotate(180deg); }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      animation: fadeUp 1.4s ease both;
+    }
+
+    .pre-title {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      letter-spacing: 0.35em;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 1.4rem;
+      animation: fadeUp 1s 0.2s ease both;
+    }
+
+    .names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.8rem, 10vw, 8rem);
+      font-weight: 300;
+      line-height: 1;
+      color: var(--forest);
+      letter-spacing: -0.01em;
+      animation: fadeUp 1s 0.35s ease both;
+    }
+
+    .names .amp {
+      font-style: italic;
+      color: var(--gold);
+      display: inline-block;
+      margin: 0 0.15em;
+      font-size: 0.85em;
+    }
+
+    .divider-botanical {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.8rem auto;
+      animation: fadeUp 1s 0.5s ease both;
+    }
+
+    .divider-botanical .line {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .divider-botanical .line:last-child {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .date-hero {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      color: var(--earth);
+      animation: fadeUp 1s 0.65s ease both;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.4rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.5;
+      animation: fadeUp 1s 1.2s ease both;
+    }
+    .scroll-hint span {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+    .scroll-hint .arrow {
+      width: 1px;
+      height: 36px;
+      background: var(--sage);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* ── COUNTDOWN ── */
+    .countdown-section {
+      background: var(--forest);
+      padding: 4rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .countdown-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(122,140,110,0.25) 0%, transparent 70%);
+    }
+    .countdown-label {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      letter-spacing: 0.4em;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: clamp(1.5rem, 5vw, 4rem);
+      position: relative;
+    }
+    .count-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .count-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1;
+      min-width: 1.2em;
+      text-align: center;
+    }
+    .count-unit {
+      font-size: 0.58rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--sage);
+      font-weight: 300;
+    }
+    .count-sep {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 4rem);
+      color: var(--gold);
+      line-height: 1;
+      align-self: flex-start;
+      padding-top: 0.1em;
+      opacity: 0.5;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: clamp(4rem, 8vw, 7rem) 2rem;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 300;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--forest);
+      margin-bottom: 1.8rem;
+    }
+
+    .section-body {
+      font-size: 0.9rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--earth);
+      max-width: 600px;
+    }
+
+    /* ── EVENT CARDS ── */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .event-card {
+      border: 1px solid rgba(122,140,110,0.25);
+      border-radius: 2px;
+      padding: 2.4rem 2rem;
+      background: linear-gradient(135deg, rgba(255,255,255,0.7), rgba(247,242,234,0.4));
+      backdrop-filter: blur(4px);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .event-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(46,61,40,0.1);
+    }
+    .event-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--gold), var(--sage));
+    }
+
+    .event-icon {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .event-type {
+      font-size: 0.58rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 300;
+      margin-bottom: 0.6rem;
+    }
+
+    .event-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 400;
+      color: var(--forest);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .event-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: var(--earth);
+      line-height: 1.5;
+      margin-bottom: 0.5rem;
+    }
+    .event-detail .dot {
+      width: 4px;
+      height: 4px;
+      background: var(--sage);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 0.45em;
+    }
+
+    /* ── FULL-BLEED BOTANICAL STRIPE ── */
+    .botanical-stripe {
+      width: 100%;
+      background: linear-gradient(135deg, #e2e9da 0%, #d4dece 50%, #c8d4bf 100%);
+      padding: 5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .botanical-stripe::after {
+      content: '❧';
+      position: absolute;
+      font-size: 18rem;
+      color: rgba(78,94,66,0.06);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      font-family: serif;
+    }
+
+    .quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 4vw, 2.4rem);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--forest);
+      line-height: 1.6;
+      max-width: 600px;
+      margin: 0 auto 1.2rem;
+      position: relative;
+      z-index: 1;
+    }
+    .quote-attr {
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--moss);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── MAP / LOCATION ── */
+    .locations-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+    }
+
+    .location-row {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      padding: 1.6rem 1.8rem;
+      border: 1px solid rgba(122,140,110,0.2);
+      border-radius: 2px;
+      background: rgba(255,255,255,0.6);
+      transition: background 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+    .location-row:hover { background: rgba(255,255,255,0.95); }
+
+    .location-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      width: 2rem;
+      text-align: center;
+    }
+
+    .location-info {}
+    .location-label {
+      font-size: 0.58rem;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 0.3rem;
+    }
+    .location-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--forest);
+      margin-bottom: 0.3rem;
+    }
+    .location-desc {
+      font-size: 0.78rem;
+      font-weight: 300;
+      color: var(--earth);
+    }
+
+    /* ── RSVP ── */
+    .rsvp-section {
+      background: var(--forest);
+      padding: clamp(4rem, 8vw, 7rem) 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .rsvp-section::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      border: 1px solid rgba(184,154,90,0.15);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .rsvp-section::after {
+      content: '';
+      position: absolute;
+      width: 900px; height: 900px;
+      border-radius: 50%;
+      border: 1px solid rgba(184,154,90,0.08);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .rsvp-inner { position: relative; z-index: 2; max-width: 520px; margin: 0 auto; }
+
+    .rsvp-pretitle {
+      font-size: 0.62rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      margin-bottom: 1.2rem;
+    }
+
+    .rsvp-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 6vw, 3.5rem);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+
+    .rsvp-body {
+      font-size: 0.85rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: rgba(247,242,234,0.6);
+      margin-bottom: 2.5rem;
+    }
+
+    .rsvp-btn {
+      display: inline-block;
+      padding: 0.9rem 3rem;
+      border: 1px solid var(--gold);
+      color: var(--gold-lt);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.3s ease, color 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .rsvp-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: translateX(-101%);
+      transition: transform 0.35s ease;
+      z-index: 0;
+    }
+    .rsvp-btn:hover::before { transform: translateX(0); }
+    .rsvp-btn:hover { color: var(--forest); }
+    .rsvp-btn span { position: relative; z-index: 1; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1d2619;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .footer-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+    .footer-date {
+      font-size: 0.62rem;
+      letter-spacing: 0.4em;
+      color: rgba(247,242,234,0.3);
+      text-transform: uppercase;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50%       { opacity: 1;   transform: scaleY(1.2); transform-origin: top; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── BOTANICAL SVG DECORATIONS ── */
+    .sprig {
+      display: flex;
+      justify-content: center;
+      margin: 1.8rem 0;
+      opacity: 0.55;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .events-grid { grid-template-columns: 1fr; }
+      .count-sep { display: none; }
+      section { padding: 3rem 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<header class="hero">
+
+  <!-- Corner botanical SVGs -->
+  <svg class="corner corner-tl" width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 170 C10 90 90 10 170 10" stroke="#7a8c6e" stroke-width="0.8" fill="none"/>
+    <path d="M30 170 C30 100 100 30 170 30" stroke="#b89a5a" stroke-width="0.5" fill="none"/>
+    <!-- leaves -->
+    <ellipse cx="55" cy="55" rx="18" ry="9" transform="rotate(-45 55 55)" fill="#7a8c6e" opacity="0.5"/>
+    <ellipse cx="38" cy="75" rx="14" ry="7" transform="rotate(-30 38 75)" fill="#4e5e42" opacity="0.4"/>
+    <ellipse cx="75" cy="38" rx="14" ry="6" transform="rotate(-60 75 38)" fill="#7a8c6e" opacity="0.35"/>
+    <circle cx="58" cy="58" r="3" fill="#b89a5a" opacity="0.6"/>
+    <line x1="10" y1="170" x2="65" y2="60" stroke="#4e5e42" stroke-width="0.8" opacity="0.4"/>
+    <path d="M20 150 Q40 110 60 80 Q70 60 80 40" stroke="#7a8c6e" stroke-width="0.7" fill="none" opacity="0.5"/>
+    <ellipse cx="80" cy="40" rx="10" ry="5" transform="rotate(-70 80 40)" fill="#4e5e42" opacity="0.35"/>
+    <ellipse cx="25" cy="135" rx="10" ry="5" transform="rotate(-20 25 135)" fill="#7a8c6e" opacity="0.3"/>
+  </svg>
+
+  <svg class="corner corner-tr" width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 170 C10 90 90 10 170 10" stroke="#7a8c6e" stroke-width="0.8" fill="none"/>
+    <path d="M30 170 C30 100 100 30 170 30" stroke="#b89a5a" stroke-width="0.5" fill="none"/>
+    <ellipse cx="55" cy="55" rx="18" ry="9" transform="rotate(-45 55 55)" fill="#7a8c6e" opacity="0.5"/>
+    <ellipse cx="38" cy="75" rx="14" ry="7" transform="rotate(-30 38 75)" fill="#4e5e42" opacity="0.4"/>
+    <ellipse cx="75" cy="38" rx="14" ry="6" transform="rotate(-60 75 38)" fill="#7a8c6e" opacity="0.35"/>
+    <circle cx="58" cy="58" r="3" fill="#b89a5a" opacity="0.6"/>
+    <line x1="10" y1="170" x2="65" y2="60" stroke="#4e5e42" stroke-width="0.8" opacity="0.4"/>
+    <path d="M20 150 Q40 110 60 80 Q70 60 80 40" stroke="#7a8c6e" stroke-width="0.7" fill="none" opacity="0.5"/>
+    <ellipse cx="80" cy="40" rx="10" ry="5" transform="rotate(-70 80 40)" fill="#4e5e42" opacity="0.35"/>
+  </svg>
+
+  <svg class="corner corner-bl" width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 170 C10 90 90 10 170 10" stroke="#7a8c6e" stroke-width="0.8" fill="none"/>
+    <path d="M30 170 C30 100 100 30 170 30" stroke="#b89a5a" stroke-width="0.5" fill="none"/>
+    <ellipse cx="55" cy="55" rx="18" ry="9" transform="rotate(-45 55 55)" fill="#7a8c6e" opacity="0.5"/>
+    <ellipse cx="38" cy="75" rx="14" ry="7" transform="rotate(-30 38 75)" fill="#4e5e42" opacity="0.4"/>
+    <ellipse cx="75" cy="38" rx="14" ry="6" transform="rotate(-60 75 38)" fill="#7a8c6e" opacity="0.35"/>
+    <circle cx="58" cy="58" r="3" fill="#b89a5a" opacity="0.6"/>
+    <line x1="10" y1="170" x2="65" y2="60" stroke="#4e5e42" stroke-width="0.8" opacity="0.4"/>
+  </svg>
+
+  <svg class="corner corner-br" width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 170 C10 90 90 10 170 10" stroke="#7a8c6e" stroke-width="0.8" fill="none"/>
+    <path d="M30 170 C30 100 100 30 170 30" stroke="#b89a5a" stroke-width="0.5" fill="none"/>
+    <ellipse cx="55" cy="55" rx="18" ry="9" transform="rotate(-45 55 55)" fill="#7a8c6e" opacity="0.5"/>
+    <ellipse cx="38" cy="75" rx="14" ry="7" transform="rotate(-30 38 75)" fill="#4e5e42" opacity="0.4"/>
+    <ellipse cx="75" cy="38" rx="14" ry="6" transform="rotate(-60 75 38)" fill="#7a8c6e" opacity="0.35"/>
+    <circle cx="58" cy="58" r="3" fill="#b89a5a" opacity="0.6"/>
+    <line x1="10" y1="170" x2="65" y2="60" stroke="#4e5e42" stroke-width="0.8" opacity="0.4"/>
+  </svg>
+
+  <div class="hero-inner">
+    <p class="pre-title">Sizi düğün törenimize davet ediyoruz</p>
+
+    <h1 class="names">
+      Göksu <span class="amp">&</span> Ahmet
+    </h1>
+
+    <div class="divider-botanical">
+      <div class="line"></div>
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <path d="M14 2 C14 2 10 8 14 14 C18 8 14 2 14 2Z" fill="#b89a5a" opacity="0.8"/>
+        <path d="M14 26 C14 26 10 20 14 14 C18 20 14 26 14 26Z" fill="#7a8c6e" opacity="0.7"/>
+        <path d="M2 14 C2 14 8 10 14 14 C8 18 2 14 2 14Z" fill="#4e5e42" opacity="0.6"/>
+        <path d="M26 14 C26 14 20 10 14 14 C20 18 26 14 26 14Z" fill="#b89a5a" opacity="0.6"/>
+        <circle cx="14" cy="14" r="2" fill="#b89a5a"/>
+      </svg>
+      <div class="line"></div>
+    </div>
+
+    <p class="date-hero">20 Haziran 2026 &nbsp;·&nbsp; Cumartesi</p>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Aşağı kaydır</span>
+    <div class="arrow"></div>
+  </div>
+</header>
+
+<!-- ══════════════════ COUNTDOWN ══════════════════ -->
+<div class="countdown-section">
+  <p class="countdown-label">Büyük güne kalan süre</p>
+  <div class="countdown">
+    <div class="count-item">
+      <span class="count-num" id="cd-days">—</span>
+      <span class="count-unit">Gün</span>
+    </div>
+    <div class="count-sep">·</div>
+    <div class="count-item">
+      <span class="count-num" id="cd-hours">—</span>
+      <span class="count-unit">Saat</span>
+    </div>
+    <div class="count-sep">·</div>
+    <div class="count-item">
+      <span class="count-num" id="cd-mins">—</span>
+      <span class="count-unit">Dakika</span>
+    </div>
+    <div class="count-sep">·</div>
+    <div class="count-item">
+      <span class="count-num" id="cd-secs">—</span>
+      <span class="count-unit">Saniye</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ OUR STORY ══════════════════ -->
+<section class="reveal">
+  <span class="section-tag">Hikayemiz</span>
+  <h2 class="section-title">İki Kalp,<br/><em style="font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--gold);">Bir Ömür</em></h2>
+  <p class="section-body">
+    Bazı anlar kalbe kazınır — ilk bakış, ilk gülüş, ilk yolculuk. Göksu ve Ahmet olarak, yaşadığımız her anın bizi bu güne hazırladığına inanıyoruz. Hayatlarımızı birleştirirken, sizi de bu mutluluğa ortak etmek istedik.
+  </p>
+
+  <div class="sprig">
+    <svg width="200" height="40" viewBox="0 0 200 40" fill="none">
+      <line x1="0" y1="20" x2="200" y2="20" stroke="#b89a5a" stroke-width="0.6" opacity="0.4"/>
+      <ellipse cx="50" cy="15" rx="14" ry="6" transform="rotate(-25 50 15)" fill="#7a8c6e" opacity="0.4"/>
+      <ellipse cx="80" cy="25" rx="12" ry="5" transform="rotate(20 80 25)" fill="#4e5e42" opacity="0.35"/>
+      <ellipse cx="120" cy="14" rx="13" ry="5" transform="rotate(-15 120 14)" fill="#7a8c6e" opacity="0.4"/>
+      <ellipse cx="150" cy="26" rx="11" ry="5" transform="rotate(22 150 26)" fill="#4e5e42" opacity="0.3"/>
+      <circle cx="100" cy="20" r="4" fill="#b89a5a" opacity="0.7"/>
+      <circle cx="100" cy="20" r="2" fill="#d4b87a" opacity="0.9"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══════════════════ EVENTS ══════════════════ -->
+<section class="reveal" style="padding-top:0;">
+  <span class="section-tag">Program</span>
+  <h2 class="section-title">Etkinlikler</h2>
+
+  <div class="events-grid">
+    <!-- Ceremony -->
+    <div class="event-card">
+      <span class="event-icon">🌿</span>
+      <p class="event-type">Nikah Töreni</p>
+      <h3 class="event-name">Japon Türk Kültür Merkezi</h3>
+      <div class="event-detail"><span class="dot"></span><span>20 Haziran 2026, Cumartesi</span></div>
+      <div class="event-detail"><span class="dot"></span><span>Ankara</span></div>
+      <div class="event-detail"><span class="dot"></span><span>Lütfen törenden 15 dakika önce gelmenizi rica ederiz.</span></div>
+    </div>
+
+    <!-- After Party -->
+    <div class="event-card">
+      <span class="event-icon">✨</span>
+      <p class="event-type">After Party</p>
+      <h3 class="event-name">Villa Event Incek</h3>
+      <div class="event-detail"><span class="dot"></span><span>20 Haziran 2026, Cumartesi</span></div>
+      <div class="event-detail"><span class="dot"></span><span>Incek, Ankara</span></div>
+      <div class="event-detail"><span class="dot"></span><span>Tören sonrasında kutlamaya devam ediyoruz — sizi de aramızda görmek isteriz!</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ QUOTE STRIPE ══════════════════ -->
+<div class="botanical-stripe reveal">
+  <p class="quote">"Seni sevmek, dünyanın en güzel macerasına çıkmak gibi."</p>
+  <p class="quote-attr">— Göksu & Ahmet, 2026</p>
+</div>
+
+<!-- ══════════════════ LOCATIONS ══════════════════ -->
+<section class="reveal">
+  <span class="section-tag">Mekanlar</span>
+  <h2 class="section-title">Nerede Buluşuyoruz?</h2>
+  <p class="section-body">Her iki mekan da Ankara'nın kalbinde, sizleri ağırlamak için sabırsızlanıyor.</p>
+
+  <div class="locations-wrap" style="margin-top:2rem;">
+    <a class="location-row" href="https://maps.google.com/?q=Japon+Türk+Kültür+Merkezi+Ankara" target="_blank" rel="noopener">
+      <div class="location-num">01</div>
+      <div class="location-info">
+        <p class="location-label">Nikah Töreni</p>
+        <p class="location-name">Japon Türk Kültür Merkezi</p>
+        <p class="location-desc">Ankara — Haritada görüntülemek için tıklayın →</p>
+      </div>
+    </a>
+
+    <a class="location-row" href="https://maps.google.com/?q=Villa+Event+Incek+Ankara" target="_blank" rel="noopener">
+      <div class="location-num">02</div>
+      <div class="location-info">
+        <p class="location-label">After Party</p>
+        <p class="location-name">Villa Event Incek</p>
+        <p class="location-desc">Incek, Ankara — Haritada görüntülemek için tıklayın →</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ══════════════════ RSVP ══════════════════ -->
+<div class="rsvp-section reveal">
+  <div class="rsvp-inner">
+    <p class="rsvp-pretitle">Katılım Bildirimi</p>
+    <h2 class="rsvp-title">Sizinle<br/>Olmaktan<br/>Mutluluk Duyarız</h2>
+    <p class="rsvp-body">
+      Lütfen katılımınızı en geç <strong style="color:var(--gold-lt); font-weight:400;">1 Haziran 2026</strong> tarihine kadar bildirin. Varlığınız bizim için en güzel hediye olacak.
+    </p>
+    <a class="rsvp-btn" href="mailto:goksu.ahmet2026@gmail.com?subject=RSVP%20-%20Göksu%20%26%20Ahmet%20Düğünü">
+      <span>Katılımımı Bildiriyorum</span>
+    </a>
+  </div>
+</div>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer>
+  <p class="footer-names">Göksu & Ahmet</p>
+  <p class="footer-date">20 Haziran 2026 &nbsp;·&nbsp; Ankara</p>
+</footer>
+
+<script>
+  // ── COUNTDOWN ──
+  (function () {
+    const target = new Date('2026-06-20T14:00:00');
+    function update() {
+      const now  = new Date();
+      const diff = target - now;
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent  = '0';
+        document.getElementById('cd-hours').textContent = '0';
+        document.getElementById('cd-mins').textContent  = '0';
+        document.getElementById('cd-secs').textContent  = '0';
+        return;
+      }
+      const days  = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins  = Math.floor((diff % 3600000)  / 60000);
+      const secs  = Math.floor((diff % 60000)    / 1000);
+      document.getElementById('cd-days').textContent  = String(days).padStart(2,'0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+      document.getElementById('cd-mins').textContent  = String(mins).padStart(2,'0');
+      document.getElementById('cd-secs').textContent  = String(secs).padStart(2,'0');
+    }
+    update();
+    setInterval(update, 1000);
+  })();
+
+  // ── SCROLL REVEAL ──
+  (function () {
+    const els = document.querySelectorAll('.reveal');
+    const io  = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+  })();
+</script>
+</body>
+</html>
